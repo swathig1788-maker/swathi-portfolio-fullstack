@@ -1,1 +1,371 @@
-__ADMIN_HTML__
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Swathi G. Portfolio</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070f1c;
+      --surface: #0f213b;
+      --gold: #c7a45a;
+      --gold-light: #e5c982;
+      --border: rgba(199, 164, 90, 0.25);
+      --text: #f4f6f9;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #12294a, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 80px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.5rem; }
+    .panel {
+      background: rgba(15, 33, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .panel h2 { font-size: 1.15rem; color: var(--gold-light); margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #081324;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #070f1c; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); text-decoration: none; }
+    .btn-danger { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .item-card {
+      background: #09172b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .preview-img {
+      width: 110px; height: 110px; border-radius: 12px; object-fit: cover;
+      border: 1px solid var(--border); margin-top: 8px; background: #070f1c;
+    }
+    .login-box {
+      max-width: 460px; margin: 90px auto; text-align: center;
+      padding: 36px 26px; background: rgba(15,33,59,0.9);
+      border: 1px solid var(--border); border-radius: 20px;
+    }
+    .status {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      font-size: 0.88rem; display: none;
+    }
+    .status.ok { display: block; background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+    .status.err { display: block; background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .sticky-save {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(7, 15, 28, 0.94); border-top: 1px solid var(--border);
+      padding: 12px 20px; display: flex; justify-content: center; gap: 12px; align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="login-view" class="login-box">
+      <h1 style="margin-bottom:10px;">Admin Portal</h1>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:22px;">
+        Sign in with your authorized Google account to manage profile, credentials, certificates, orbiting cards, and contact info.
+      </p>
+      <div id="google-btn-wrap" style="display:flex; justify-content:center;"></div>
+      <div id="login-status" class="status"></div>
+      <p style="margin-top:20px;"><a href="/" class="btn btn-outline">← Back to Portfolio</a></p>
+    </div>
+
+    <div id="dashboard-view" style="display:none;">
+      <div class="header">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p id="admin-user" style="color:var(--muted); font-size:0.85rem;"></p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a href="/" class="btn btn-outline" target="_blank">View Live Site</a>
+          <button class="btn btn-danger" id="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <div id="save-status" class="status"></div>
+
+      <div class="panel">
+        <h2>1. Profile Photo &amp; Hero Details</h2>
+        <div class="grid-2">
+          <div><label>Full Name</label><input id="f-name" /></div>
+          <div><label>Tagline</label><input id="f-tagline" /></div>
+          <div><label>Sub-headline</label><input id="f-sub" /></div>
+          <div><label>Motto / Footer Quote</label><input id="f-motto" /></div>
+        </div>
+        <div style="margin-top:14px;">
+          <label>Profile Photo (Upload image or paste URL)</label>
+          <input type="file" accept="image/*" id="profile-file" style="margin-bottom:8px;" />
+          <input id="f-photo" placeholder="https://... or upload above" />
+          <img id="profile-preview" class="preview-img" style="border-radius:50%; display:none;" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Contact &amp; WhatsApp Integration</h2>
+        <div class="grid-2">
+          <div><label>Email</label><input id="c-email" /></div>
+          <div><label>Phone</label><input id="c-phone" /></div>
+          <div><label>WhatsApp Number (with country code, e.g. 916281164961)</label><input id="c-whatsapp" /></div>
+          <div><label>LinkedIn URL</label><input id="c-linkedin" /></div>
+          <div><label>GitHub URL</label><input id="c-github" /></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="margin:0;">3. Credentials &amp; Certificates (Photos + Descriptions)</h2>
+          <button class="btn btn-gold" id="add-cert-btn">+ Add Certificate</button>
+        </div>
+        <div id="certs-list"></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="margin:0;">4. 3D Orbiting Carousel Cards</h2>
+          <button class="btn btn-gold" id="add-card-btn">+ Add Card</button>
+        </div>
+        <div id="cards-list"></div>
+      </div>
+
+      <div class="sticky-save">
+        <button class="btn btn-gold" id="save-all-btn" style="padding:12px 32px;">Save All Changes to MongoDB</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let token = localStorage.getItem('admin_jwt') || '';
+    let state = { contact: {}, cards: [], certificates: [] };
+
+    function showStatus(id, msg, isOk) {
+      const el = document.getElementById(id);
+      el.className = 'status ' + (isOk ? 'ok' : 'err');
+      el.textContent = msg;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function initGoogleAuth() {
+      const cfg = await (await fetch('/api/config')).json();
+      if (!cfg.googleClientId) {
+        showStatus('login-status', 'GOOGLE_CLIENT_ID is not set in Vercel environment variables yet.', false);
+        return;
+      }
+      window.google.accounts.id.initialize({
+        client_id: cfg.googleClientId,
+        callback: handleGoogleCredential
+      });
+      window.google.accounts.id.renderButton(
+        document.getElementById('google-btn-wrap'),
+        { theme: 'filled_black', size: 'large', shape: 'pill' }
+      );
+    }
+
+    async function handleGoogleCredential(response) {
+      try {
+        const res = await fetch('/api/auth-google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credential: response.credential })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+        token = data.token;
+        localStorage.setItem('admin_jwt', token);
+        document.getElementById('admin-user').textContent = `Logged in as ${data.user.email}`;
+        showDashboard();
+      } catch (err) {
+        showStatus('login-status', err.message, false);
+      }
+    }
+
+    async function showDashboard() {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('dashboard-view').style.display = 'block';
+      const data = await (await fetch('/api/portfolio')).json();
+      state = data;
+      document.getElementById('f-name').value = data.name || '';
+      document.getElementById('f-tagline').value = data.tagline || '';
+      document.getElementById('f-sub').value = data.subheadline || '';
+      document.getElementById('f-motto').value = data.motto || '';
+      document.getElementById('f-photo').value = data.profilePhoto || '';
+      if (data.profilePhoto) {
+        const prev = document.getElementById('profile-preview');
+        prev.src = data.profilePhoto; prev.style.display = 'block';
+      }
+      const c = data.contact || {};
+      document.getElementById('c-email').value = c.email || '';
+      document.getElementById('c-phone').value = c.phone || '';
+      document.getElementById('c-whatsapp').value = c.whatsapp || '';
+      document.getElementById('c-linkedin').value = c.linkedin || '';
+      document.getElementById('c-github').value = c.github || '';
+      renderCerts();
+      renderCards();
+    }
+
+    document.getElementById('profile-file').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const b64 = await fileToBase64(file);
+      document.getElementById('f-photo').value = b64;
+      const prev = document.getElementById('profile-preview');
+      prev.src = b64; prev.style.display = 'block';
+    };
+
+    function renderCerts() {
+      const wrap = document.getElementById('certs-list');
+      wrap.innerHTML = '';
+      (state.certificates || []).forEach((cert, i) => {
+        const div = document.createElement('div');
+        div.className = 'item-card';
+        div.innerHTML = `
+          <div class="grid-2">
+            <div><label>Title</label><input value="${cert.title || ''}" oninput="state.certificates[${i}].title=this.value" /></div>
+            <div><label>Category</label><input value="${cert.category || 'Certificate'}" oninput="state.certificates[${i}].category=this.value" /></div>
+            <div><label>Issuer</label><input value="${cert.issuer || ''}" oninput="state.certificates[${i}].issuer=this.value" /></div>
+            <div><label>Date / Year</label><input value="${cert.date || ''}" oninput="state.certificates[${i}].date=this.value" /></div>
+          </div>
+          <div style="margin-top:10px;"><label>Description</label><textarea oninput="state.certificates[${i}].description=this.value">${cert.description || ''}</textarea></div>
+          <div style="margin-top:10px;">
+            <label>Photo (Upload or paste URL)</label>
+            <input type="file" accept="image/*" onchange="uploadCertPhoto(event, ${i})" style="margin-bottom:6px;" />
+            <input value="${cert.imageUrl || ''}" oninput="state.certificates[${i}].imageUrl=this.value" />
+            ${cert.imageUrl ? `<img src="${cert.imageUrl}" class="preview-img" />` : ''}
+          </div>
+          <button class="btn btn-danger" style="margin-top:10px;" onclick="state.certificates.splice(${i},1); renderCerts();">Delete</button>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    async function uploadCertPhoto(e, idx) {
+      const file = e.target.files[0];
+      if (!file) return;
+      state.certificates[idx].imageUrl = await fileToBase64(file);
+      renderCerts();
+    }
+
+    document.getElementById('add-cert-btn').onclick = () => {
+      state.certificates = state.certificates || [];
+      state.certificates.unshift({ title: 'New Certificate', issuer: '', date: '2026', category: 'Certificate', description: '', imageUrl: '' });
+      renderCerts();
+    };
+
+    function renderCards() {
+      const wrap = document.getElementById('cards-list');
+      wrap.innerHTML = '';
+      (state.cards || []).forEach((card, i) => {
+        const div = document.createElement('div');
+        div.className = 'item-card';
+        div.innerHTML = `
+          <div class="grid-2">
+            <div><label>Number</label><input value="${card.number || ''}" oninput="state.cards[${i}].number=this.value" /></div>
+            <div><label>Icon (emoji)</label><input value="${card.icon || ''}" oninput="state.cards[${i}].icon=this.value" /></div>
+            <div><label>Title</label><input value="${card.title || ''}" oninput="state.cards[${i}].title=this.value" /></div>
+            <div><label>Order</label><input type="number" value="${card.order ?? i+1}" oninput="state.cards[${i}].order=Number(this.value)" /></div>
+          </div>
+          <div style="margin-top:10px;"><label>Short Summary</label><input value="${card.summary || ''}" oninput="state.cards[${i}].summary=this.value" /></div>
+          <div style="margin-top:10px;"><label>Full Details (shown in modal)</label><textarea oninput="state.cards[${i}].details=this.value">${card.details || ''}</textarea></div>
+          <button class="btn btn-danger" style="margin-top:10px;" onclick="state.cards.splice(${i},1); renderCards();">Delete Card</button>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    document.getElementById('add-card-btn').onclick = () => {
+      state.cards = state.cards || [];
+      const n = state.cards.length + 1;
+      state.cards.push({ id: 'card-' + Date.now(), number: String(n).padStart(2,'0'), icon: '✦', title: 'New Section', summary: '', details: '', order: n });
+      renderCards();
+    };
+
+    document.getElementById('save-all-btn').onclick = async () => {
+      const payload = {
+        name: document.getElementById('f-name').value,
+        tagline: document.getElementById('f-tagline').value,
+        subheadline: document.getElementById('f-sub').value,
+        motto: document.getElementById('f-motto').value,
+        profilePhoto: document.getElementById('f-photo').value,
+        contact: {
+          email: document.getElementById('c-email').value,
+          phone: document.getElementById('c-phone').value,
+          whatsapp: document.getElementById('c-whatsapp').value,
+          linkedin: document.getElementById('c-linkedin').value,
+          github: document.getElementById('c-github').value
+        },
+        cards: state.cards,
+        certificates: state.certificates
+      };
+      try {
+        const res = await fetch('/api/portfolio', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Save failed');
+        state = data;
+        showStatus('save-status', 'Saved all changes to MongoDB successfully!', true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showStatus('save-status', err.message, false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    document.getElementById('logout-btn').onclick = () => {
+      localStorage.removeItem('admin_jwt');
+      location.reload();
+    };
+
+    window.addEventListener('load', () => {
+      if (token) {
+        showDashboard();
+      } else {
+        setTimeout(initGoogleAuth, 350);
+      }
+    });
+  </script>
+</body>
+</html>
