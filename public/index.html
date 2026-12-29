@@ -1,1 +1,813 @@
-__INDEX_HTML__
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swathi G. | Aspiring CA, ACCA & Full Stack Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070f1c;
+      --bg-mid: #0c1c34;
+      --glass-bg: rgba(16, 35, 63, 0.55);
+      --glass-bg-strong: rgba(12, 28, 52, 0.92);
+      --gold: #c7a45a;
+      --gold-light: #e5c982;
+      --gold-border: rgba(199, 164, 90, 0.28);
+      --text-primary: #f4f6f9;
+      --text-muted: #94a3b8;
+      --whatsapp: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-primary);
+      background: radial-gradient(circle at 50% 15%, #112645 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .app { position: relative; z-index: 1; }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6vw;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .brand {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .admin-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(199, 164, 90, 0.12);
+      color: var(--gold-light) !important;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 28px 20px 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .profile-ring {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold-light), rgba(199,164,90,0.2));
+      box-shadow: 0 0 36px rgba(199, 164, 90, 0.28);
+    }
+    .profile-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0c1c34;
+      display: block;
+    }
+    .profile-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #10233f, #070f1c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      color: var(--gold-light);
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #fff 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .tagline {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      margin-bottom: 8px;
+    }
+    .subheadline {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #070f1c;
+      box-shadow: 0 8px 24px rgba(199, 164, 90, 0.28);
+    }
+    .btn-outline {
+      background: rgba(16, 35, 63, 0.55);
+      color: var(--text-primary);
+      border-color: var(--gold-border);
+      backdrop-filter: blur(12px);
+    }
+    .btn-wa {
+      background: rgba(37, 211, 102, 0.16);
+      color: #7df0a4;
+      border-color: rgba(37, 211, 102, 0.4);
+    }
+
+    /* 3D Orbiting Carousel */
+    .orbit-section {
+      padding: 36px 16px 28px;
+      text-align: center;
+    }
+    .stage {
+      perspective: 1400px;
+      width: 100%;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+    }
+    .stage:active { cursor: grabbing; }
+    .ring {
+      position: relative;
+      width: 270px;
+      height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.1s linear;
+    }
+    .orbit-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      transition: opacity 0.35s, filter 0.35s, border-color 0.35s, box-shadow 0.35s;
+      cursor: pointer;
+    }
+    .orbit-card.active {
+      border-color: var(--gold-light);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.45), 0 0 28px rgba(199, 164, 90, 0.32);
+    }
+    .card-num {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin: 8px 0;
+      color: #fff;
+    }
+    .card-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .card-hint {
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      margin-top: 12px;
+      opacity: 0.85;
+    }
+    .orbit-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .ctrl-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: var(--glass-bg);
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .dots { display: flex; gap: 8px; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(148, 163, 184, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+    .dot.active { background: var(--gold-light); transform: scale(1.2); }
+
+    /* Credentials & Certificates Gallery */
+    .section-wrap {
+      max-width: 1180px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      color: #fff;
+    }
+    .section-head p { color: var(--text-muted); font-size: 0.95rem; margin-top: 6px; }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .cert-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+      cursor: pointer;
+    }
+    .cert-card:hover { transform: translateY(-4px); border-color: var(--gold-light); }
+    .cert-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+      background: #0a1628;
+    }
+    .cert-body { padding: 16px 18px; }
+    .cert-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(199, 164, 90, 0.16);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .cert-body h3 { font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
+    .cert-meta { font-size: 0.8rem; color: var(--gold); margin-bottom: 8px; }
+    .cert-desc { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--gold-border);
+      margin-top: 64px;
+      padding: 38px 20px 54px;
+      text-align: center;
+      background: rgba(7, 15, 28, 0.65);
+    }
+    .motto {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+    .contact-links {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .contact-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--gold-border);
+      font-size: 0.86rem;
+    }
+    .contact-links a:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      background: #25D366;
+      color: #070f1c;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 18, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--gold-light);
+      border-radius: 20px;
+      max-width: 620px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      background: #070f1c;
+    }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: 8px; }
+    .modal-text { color: var(--text-primary); white-space: pre-line; font-size: 0.96rem; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="app">
+    <nav class="topbar">
+      <a href="#" class="brand" id="nav-brand">SWATHI G.</a>
+      <div class="nav-links">
+        <a href="#orbit">Orbit</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+        <a href="/admin" class="admin-btn">Admin Login</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="profile-ring" id="profile-ring">
+        <div class="profile-placeholder" id="profile-fallback">SG</div>
+      </div>
+      <h1 id="hero-name">SWATHI G.</h1>
+      <p class="tagline" id="hero-tagline">Aspiring Chartered Accountant (CA) | Future ACCA Member | Full Stack Development Enthusiast</p>
+      <p class="subheadline" id="hero-sub">Building Knowledge. Developing Skills. Creating a Professional Future.</p>
+      <div class="cta-row">
+        <a href="#orbit" class="btn btn-gold">Explore My Orbit</a>
+        <a href="https://www.linkedin.com/in/swathig2008" target="_blank" rel="noopener" class="btn btn-outline" id="cta-linkedin">Connect on LinkedIn</a>
+        <a href="https://wa.me/916281164961" target="_blank" rel="noopener" class="btn btn-wa" id="cta-wa">Chat on WhatsApp</a>
+      </div>
+    </header>
+
+    <section class="orbit-section" id="orbit">
+      <div class="stage" id="stage">
+        <div class="ring" id="ring"></div>
+      </div>
+      <div class="orbit-controls">
+        <button class="ctrl-btn" id="prev-btn" aria-label="Previous">‹</button>
+        <div class="dots" id="dots"></div>
+        <button class="ctrl-btn" id="next-btn" aria-label="Next">›</button>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="credentials">
+      <div class="section-head">
+        <h2>Credentials &amp; Certificates</h2>
+        <p>Verified achievements, training programmes, and visual proof uploaded via the Admin Portal.</p>
+      </div>
+      <div class="cert-grid" id="cert-grid"></div>
+    </section>
+
+    <footer id="contact">
+      <p class="motto" id="footer-motto">“Dream with ambition, learn with dedication and achieve with determination.” — Swathi G.</p>
+      <div class="contact-links" id="contact-links"></div>
+    </footer>
+  </div>
+
+  <a href="https://wa.me/916281164961" target="_blank" rel="noopener" class="wa-float" id="wa-float">
+    WhatsApp
+  </a>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded default data so content ALWAYS renders immediately (even offline or before MongoDB is connected)
+    const DEFAULT_DATA = {
+      name: 'SWATHI G.',
+      tagline: 'Aspiring Chartered Accountant (CA) | Future ACCA Member | Full Stack Development Enthusiast',
+      subheadline: 'Building Knowledge. Developing Skills. Creating a Professional Future.',
+      motto: '“Dream with ambition, learn with dedication and achieve with determination.” — Swathi G.',
+      profilePhoto: '',
+      contact: {
+        email: 'swathi.g1788@gmail.com',
+        phone: '6281164961',
+        whatsapp: '916281164961',
+        linkedin: 'https://www.linkedin.com/in/swathig2008',
+        github: 'https://github.com/swathig1788-maker'
+      },
+      cards: [
+        {
+          id: 'about',
+          number: '01',
+          title: 'About & Education',
+          summary: 'First-year B.Com student at PSGR Krishnammal College for Women.',
+          details: 'Passionate about accounting, finance, business management, and technology. Aspiring CA & ACCA member. Expected Graduation: 2029. Combining commerce foundations with Full Stack Development.',
+          icon: '🎓',
+          order: 1
+        },
+        {
+          id: 'vision',
+          number: '02',
+          title: 'Career Objective & Vision',
+          summary: 'Bridging Financial Integrity with Digital Innovation.',
+          details: 'Goals include qualifying as a CA & ACCA member, mastering auditing/taxation, building Full Stack expertise, upholding ethical standards, and creating tech-driven business solutions.',
+          icon: '🧭',
+          order: 2
+        },
+        {
+          id: 'skill-bridge',
+          number: '03',
+          title: 'Featured Project: Skill Bridge',
+          summary: 'Tackling Youth Unemployment & the Industry Skill Gap.',
+          details: 'Business idea project focusing on connecting youth with skill-development opportunities, planning marketing strategies, ensuring financial sustainability, and raising awareness about industry-relevant skills.',
+          icon: '🌉',
+          order: 3
+        },
+        {
+          id: 'tech-stack',
+          number: '04',
+          title: 'Technical Stack (Full Stack)',
+          summary: 'Frontend, Backend, DevTools & Cloud Deployment.',
+          details: 'Frontend: HTML, CSS, JavaScript\nBackend & DB: MongoDB, Rust (exploring systems programming)\nTools: GitHub (version control)\nHosting: Vercel, Render',
+          icon: '💻',
+          order: 4
+        },
+        {
+          id: 'tools-cert',
+          number: '05',
+          title: 'Tools & Certification',
+          summary: 'Tally Certified + Creative & AI Productivity.',
+          details: 'Successfully completed the Tally Professional Training Programme (Certificate Received). Proficient in MS PowerPoint, Canva (posters & visuals), and AI Tools for research and productivity.',
+          icon: '📜',
+          order: 5
+        },
+        {
+          id: 'leadership',
+          number: '06',
+          title: 'Leadership Experience',
+          summary: 'Yoga Club Leader – PSGR Krishnammal College for Women.',
+          details: 'Coordinating club activities, motivating students to participate in competitions, sharing updates, addressing member queries, and building strong teamwork, communication, and organizational skills.',
+          icon: '🤝',
+          order: 6
+        },
+        {
+          id: 'achievements',
+          number: '07',
+          title: 'Achievements, Strengths & Languages',
+          summary: 'Competitions, Core Strengths & Multilingual Communication.',
+          details: 'Participation: Poster-making competitions, Business idea competitions, Seminars, Sports & cultural events.\nStrengths: Leadership, Teamwork, Creativity, Quick Learning, Self-Confidence.\nLanguages: English (Intermediate), Tamil, Hindi.',
+          icon: '🏆',
+          order: 7
+        }
+      ],
+      certificates: [
+        {
+          title: 'Tally Professional Training Programme',
+          issuer: 'Authorized Training Centre',
+          date: '2026',
+          category: 'Certification',
+          description: 'Successfully completed comprehensive training in Tally accounting software, covering financial statements, GST, and business accounting workflows.',
+          imageUrl: 'https://placehold.co/800x520/0c1c34/c7a45a?text=Tally+Certificate+Placeholder'
+        }
+      ]
+    };
+
+    // Particle background
+    (function initParticles() {
+      const c = document.getElementById('particle-canvas');
+      const ctx = c.getContext('2d');
+      let w, h, particles = [];
+      function resize() {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 2 + 1
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach((p, i) => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.fillStyle = 'rgba(199, 164, 90, 0.55)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 130) {
+              ctx.strokeStyle = `rgba(199, 164, 90, ${(1 - dist / 130) * 0.14})`;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // Modal helpers
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    document.getElementById('modal-close').onclick = () => modal.classList.remove('open');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+
+    function openModal(html) {
+      modalContent.innerHTML = html;
+      modal.classList.add('open');
+    }
+
+    // 3D Orbit Carousel state
+    let angle = 0;
+    let isDragging = false;
+    let startX = 0;
+    let isPaused = false;
+    let cardsData = [];
+
+    function getRadius() {
+      const vw = window.innerWidth;
+      if (vw < 480) return 210;
+      if (vw < 768) return 290;
+      return 410;
+    }
+
+    function renderOrbit(cards) {
+      cardsData = cards;
+      const ring = document.getElementById('ring');
+      const dots = document.getElementById('dots');
+      ring.innerHTML = '';
+      dots.innerHTML = '';
+      const count = cards.length || 1;
+      const step = 360 / count;
+      const radius = getRadius();
+
+      cards.forEach((card, i) => {
+        const el = document.createElement('div');
+        el.className = 'orbit-card';
+        el.dataset.index = i;
+        el.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
+        el.innerHTML = `
+          <div>
+            <div class="card-num">${card.number || String(i+1).padStart(2,'0')} • ${card.icon || '✦'}</div>
+            <div class="card-title">${card.title}</div>
+            <div class="card-summary">${card.summary}</div>
+          </div>
+          <div class="card-hint">Click to inspect full details →</div>
+        `;
+        el.addEventListener('click', () => {
+          openModal(`
+            <div class="card-num">${card.number || ''} ${card.icon || ''}</div>
+            <h3 class="modal-title">${card.title}</h3>
+            <p class="modal-text">${card.details}</p>
+          `);
+        });
+        ring.appendChild(el);
+
+        const dot = document.createElement('button');
+        dot.className = 'dot';
+        dot.onclick = () => { angle = -i * step; updateTransforms(); };
+        dots.appendChild(dot);
+      });
+      updateTransforms();
+    }
+
+    function updateTransforms() {
+      const ring = document.getElementById('ring');
+      ring.style.transform = `rotateY(${angle}deg)`;
+      const cardEls = ring.querySelectorAll('.orbit-card');
+      const dotEls = document.querySelectorAll('.dot');
+      const count = cardEls.length;
+      if (!count) return;
+      const step = 360 / count;
+
+      let activeIdx = 0;
+      let maxCos = -2;
+      cardEls.forEach((el, i) => {
+        const rad = ((i * step + angle) * Math.PI) / 180;
+        const c = Math.cos(rad);
+        if (c > maxCos) { maxCos = c; activeIdx = i; }
+        const opacity = 0.38 + ((c + 1) / 2) * 0.62;
+        el.style.opacity = opacity.toFixed(2);
+        el.style.filter = c > 0.6 ? 'none' : 'blur(1px)';
+        el.classList.toggle('active', false);
+      });
+      if (cardEls[activeIdx]) cardEls[activeIdx].classList.add('active');
+      dotEls.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+    }
+
+    const stage = document.getElementById('stage');
+    stage.addEventListener('mouseenter', () => isPaused = true);
+    stage.addEventListener('mouseleave', () => { isPaused = false; isDragging = false; });
+    stage.addEventListener('pointerdown', (e) => { isDragging = true; startX = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      startX = e.clientX;
+      angle += dx * 0.35;
+      updateTransforms();
+    });
+    window.addEventListener('pointerup', () => isDragging = false);
+    window.addEventListener('resize', () => { if (cardsData.length) renderOrbit(cardsData); });
+
+    document.getElementById('prev-btn').onclick = () => {
+      if (!cardsData.length) return;
+      angle += 360 / cardsData.length;
+      updateTransforms();
+    };
+    document.getElementById('next-btn').onclick = () => {
+      if (!cardsData.length) return;
+      angle -= 360 / cardsData.length;
+      updateTransforms();
+    };
+
+    function autoOrbit() {
+      if (!isPaused && !isDragging && !modal.classList.contains('open')) {
+        angle -= 0.08;
+        updateTransforms();
+      }
+      requestAnimationFrame(autoOrbit);
+    }
+    autoOrbit();
+
+    function applyPortfolioData(data) {
+      if (!data || typeof data !== 'object') return;
+      document.getElementById('nav-brand').textContent = data.name || DEFAULT_DATA.name;
+      document.getElementById('hero-name').textContent = data.name || DEFAULT_DATA.name;
+      document.getElementById('hero-tagline').textContent = data.tagline || DEFAULT_DATA.tagline;
+      document.getElementById('hero-sub').textContent = data.subheadline || DEFAULT_DATA.subheadline;
+      document.getElementById('footer-motto').textContent = data.motto || DEFAULT_DATA.motto;
+
+      if (data.profilePhoto) {
+        document.getElementById('profile-ring').innerHTML = `<img src="${data.profilePhoto}" alt="${data.name || 'Swathi G.'}" />`;
+      }
+
+      const c = data.contact || DEFAULT_DATA.contact;
+      const waUrl = c.whatsapp ? `https://wa.me/${String(c.whatsapp).replace(/\D/g, '')}` : '#';
+      document.getElementById('cta-wa').href = waUrl;
+      document.getElementById('wa-float').href = waUrl;
+      if (c.linkedin) document.getElementById('cta-linkedin').href = c.linkedin;
+
+      const linksEl = document.getElementById('contact-links');
+      linksEl.innerHTML = '';
+      if (c.email) linksEl.innerHTML += `<a href="mailto:${c.email}">✉ ${c.email}</a>`;
+      if (c.phone) linksEl.innerHTML += `<a href="tel:${c.phone}">📞 ${c.phone}</a>`;
+      if (c.whatsapp) linksEl.innerHTML += `<a href="${waUrl}" target="_blank" rel="noopener">💬 WhatsApp</a>`;
+      if (c.linkedin) linksEl.innerHTML += `<a href="${c.linkedin}" target="_blank" rel="noopener">in LinkedIn</a>`;
+      if (c.github) linksEl.innerHTML += `<a href="${c.github}" target="_blank" rel="noopener">⌥ GitHub</a>`;
+
+      const cards = Array.isArray(data.cards) && data.cards.length ? data.cards : DEFAULT_DATA.cards;
+      renderOrbit(cards.slice().sort((a,b) => (a.order||0) - (b.order||0)));
+
+      const certs = Array.isArray(data.certificates) && data.certificates.length ? data.certificates : DEFAULT_DATA.certificates;
+      const certGrid = document.getElementById('cert-grid');
+      certGrid.innerHTML = '';
+      certs.forEach((cert) => {
+        const card = document.createElement('div');
+        card.className = 'cert-card';
+        card.innerHTML = `
+          <img src="${cert.imageUrl}" alt="${cert.title}" />
+          <div class="cert-body">
+            <span class="cert-badge">${cert.category || 'Certificate'}</span>
+            <h3>${cert.title}</h3>
+            <div class="cert-meta">${cert.issuer || ''} ${cert.date ? '• ' + cert.date : ''}</div>
+            <p class="cert-desc">${cert.description}</p>
+          </div>
+        `;
+        card.onclick = () => openModal(`
+          <img src="${cert.imageUrl}" class="modal-img" alt="${cert.title}" />
+          <span class="cert-badge">${cert.category || 'Certificate'}</span>
+          <h3 class="modal-title">${cert.title}</h3>
+          <div class="cert-meta" style="margin-bottom:10px;">${cert.issuer || ''} ${cert.date ? '• ' + cert.date : ''}</div>
+          <p class="modal-text">${cert.description}</p>
+        `);
+        certGrid.appendChild(card);
+      });
+    }
+
+    // 1. Render immediately with default content so page is never blank
+    applyPortfolioData(DEFAULT_DATA);
+
+    // 2. Sync live data from MongoDB API when available
+    async function loadPortfolio() {
+      try {
+        const res = await fetch('/api/portfolio');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && !data.error) {
+          applyPortfolioData(data);
+        }
+      } catch (err) {
+        console.warn('Using embedded default content (API unavailable):', err);
+      }
+    }
+    loadPortfolio();
+  </script>
+</body>
+</html>
